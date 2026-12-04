@@ -8,13 +8,14 @@ import java.util.Objects;
  */
 public class Vehicule {
 
-    // Attributs privés
-    private String immatriculation;
-    private String marque;
-    private String modele;
-    private int kilometrage;
-    private double tarifJournalier;
-    private boolean disponible;
+    // Attributs protégés
+
+    protected String immatriculation;
+    protected String marque;
+    protected String modele;
+    protected int kilometrage;
+    protected double tarifJournalier;
+    protected boolean disponible;
 
     // Attributs statiques
     private static int compteurVehicules = 0;
