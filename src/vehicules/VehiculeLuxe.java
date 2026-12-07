@@ -30,6 +30,25 @@ public class VehiculeLuxe extends Voiture {
     }
 
     @Override
+    public double calculerTarifLocation(int nbJours) {
+        if (nbJours <= 0) {
+            System.out.println("Erreur : nombre de jours invalide.");
+            return 0.0;
+        }
+        double total = super.calculerTarifLocation(nbJours) * 1.5;
+        if (chauffeurInclus) {
+            total += 80.0 * nbJours;
+        }
+        return total;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "Luxe";
+    }
+
+
+    @Override
     public String toString() {
         return super.toString()
                 + " | Chauffeur inclus : " + chauffeurInclus
