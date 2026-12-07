@@ -10,25 +10,16 @@ import vehicules.Voiture;
 
 import java.util.Scanner;
 
-/**
- * Tests de la hiérarchie des véhicules (étapes 1 à 4).
- * <p>
- * Depuis l'étape 4, {@code Vehicule} est abstraite : les tests des étapes 1 et 2
- * utilisent donc des {@code Voiture} à la place de {@code new Vehicule(...)}.
- */
 public class TestVehicules {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // ===================================================================== ÉTAPE 1
         titre("ÉTAPE 1 : constructeurs et saisie clavier");
 
-        // Constructeur par défaut
         Voiture vDefaut = new Voiture();
         System.out.println(vDefaut);
 
-        // Constructeur d'initialisation, marque et modèle saisis au clavier
         System.out.print("Marque du véhicule : ");
         String marque = sc.nextLine();
         System.out.print("Modèle du véhicule : ");
@@ -36,37 +27,27 @@ public class TestVehicules {
         Voiture v1 = new Voiture("AB-123-CD", marque, modele, 35.0, 5, "Essence", false);
         System.out.println(v1);
 
-        // Trajet de 250 km
         v1.rouler(250);
         System.out.println("Après 250 km : " + v1);
 
-        // Constructeur de copie
         Voiture vCopie = new Voiture(v1);
         System.out.println("Copie : " + vCopie);
 
-        // Vehicule est abstraite : la ligne suivante ne compile pas (vérification de l'étape 4)
-        // Vehicule interdit = new Vehicule("XX-000-XX", "Test", "Test", 10.0);
-
-        // ===================================================================== ÉTAPE 2
         titre("ÉTAPE 2 : encapsulation, static, equals/hashCode");
 
-        // Validations des setters : les valeurs négatives sont refusées
         v1.setTarifJournalier(-10);
         v1.setKilometrage(-5);
         System.out.println("Après tentatives invalides : " + v1);
 
-        // == compare les références, equals() compare l'immatriculation
         Voiture a = new Voiture("ZZ-999-ZZ", "Peugeot", "208", 30.0, 5, "Diesel", false);
         Voiture b = new Voiture("ZZ-999-ZZ", "Peugeot", "208", 30.0, 5, "Diesel", false);
-        System.out.println("a == b              : " + (a == b));            // false
-        System.out.println("a.equals(b)         : " + a.equals(b));         // true
-        System.out.println("hashCode identiques : " + (a.hashCode() == b.hashCode())); // true
+        System.out.println("a == b              : " + (a == b));
+        System.out.println("a.equals(b)         : " + a.equals(b));
+        System.out.println("hashCode identiques : " + (a.hashCode() == b.hashCode()));
 
-        // Attributs statiques
         System.out.println("Devise : " + Vehicule.DEVISE);
         System.out.println("Nombre de véhicules créés : " + Vehicule.getCompteurVehicules());
 
-        // Tableau de 3 véhicules parcouru avec for-each
         Vehicule[] trois = {
                 new Voiture("AA-001-AA", "Renault", "Clio", 35.0, 5, "Essence", false),
                 new Voiture("AA-002-AA", "Citroën", "C3", 32.5, 5, "Diesel", false),
@@ -77,10 +58,8 @@ public class TestVehicules {
         }
         System.out.println("Nombre de véhicules créés : " + Vehicule.getCompteurVehicules());
 
-        // ===================================================================== ÉTAPE 3
         titre("ÉTAPE 3 : héritage et polymorphisme");
 
-        // Tableau polymorphe (exemple 7.4 du sujet)
         Vehicule[] flotte = {
                 new Voiture("AA-111-BB", "Peugeot", "308", 45.0, 5, "Essence", false),
                 new Moto("AA-222-BB", "Yamaha", "MT-07", 30.0, 689),
@@ -90,9 +69,9 @@ public class TestVehicules {
         };
 
         for (Vehicule v : flotte) {
-            System.out.println(v);   // toString() du type RÉEL de l'objet
+            System.out.println(v);
             if (v instanceof Moto) {
-                Moto m = (Moto) v;   // downcast explicite, sûr grâce à instanceof
+                Moto m = (Moto) v;
                 System.out.println("   Permis A2/A requis : " + m.necessitePermisA2OuA());
             } else if (v instanceof Utilitaire) {
                 Utilitaire u = (Utilitaire) v;
@@ -100,10 +79,8 @@ public class TestVehicules {
             }
         }
 
-        // ===================================================================== ÉTAPE 4
         titre("ÉTAPE 4 : classes abstraites et interfaces");
 
-        // Méthodes abstraites : chaque catégorie a son propre calcul
         System.out.println("--- Tarifs de location (3 jours / 7 jours) ---");
         for (Vehicule v : flotte) {
             System.out.printf("%-12s %-10s : 3 j = %8.2f %s | 7 j = %8.2f %s%n",
@@ -112,7 +89,6 @@ public class TestVehicules {
                     v.calculerTarifLocation(7), Vehicule.DEVISE);
         }
 
-        // Interface Assurable
         System.out.println("--- Assurable ---");
         Vehicule voiture = flotte[0];
         System.out.println("Assurée avant souscription : " + voiture.estAssure());
@@ -120,7 +96,6 @@ public class TestVehicules {
         System.out.println("Assurée après souscription : " + voiture.estAssure());
         System.out.printf("Prime journalière : %.2f %s%n", voiture.calculerPrimeAssurance(), Vehicule.DEVISE);
 
-        // Interface Reservable
         System.out.println("--- Reservable ---");
         Client client = new Client("Dupont", "Jean", "PERMIS-001", "0601020304", 1995);
         Vehicule moto = flotte[1];
@@ -130,9 +105,8 @@ public class TestVehicules {
         moto.libererReservation();
         System.out.println("Disponible après libération  : " + moto.estDisponiblePourReservation());
 
-        // Interface Maintenable : filtrage avec instanceof
         System.out.println("--- Maintenable ---");
-        flotte[2].rouler(Maintenable.KM_ENTRE_ENTRETIENS + 500);   // l'utilitaire dépasse le seuil
+        flotte[2].rouler(Maintenable.KM_ENTRE_ENTRETIENS + 500);
         for (Vehicule v : flotte) {
             if (v instanceof Maintenable) {
                 Maintenable m = (Maintenable) v;
@@ -147,7 +121,6 @@ public class TestVehicules {
         sc.close();
     }
 
-    /** Affiche un titre de section. */
     private static void titre(String texte) {
         System.out.println();
         System.out.println("===== " + texte + " =====");

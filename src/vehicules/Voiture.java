@@ -9,6 +9,15 @@ public class Voiture extends Vehicule implements Maintenable {
     private boolean boiteAutomatique;
     private int kmProchainEntretien = KM_ENTRE_ENTRETIENS;
 
+    public Voiture() {
+        super();
+        this.nombrePlaces = 5;
+        this.typeCarburant = "N/A";
+        this.boiteAutomatique = false;
+
+        System.out.println("Constructeur Voiture par défaut appelé");
+    }
+
     public Voiture(String immat, String marque, String modele,
                    double tarif, int places, String carburant,
                    boolean auto) {
@@ -20,6 +29,16 @@ public class Voiture extends Vehicule implements Maintenable {
         this.boiteAutomatique = auto;
 
         System.out.println("Constructeur Voiture appelé");
+    }
+
+    public Voiture(Voiture v) {
+        super(v);
+        this.nombrePlaces = v.nombrePlaces;
+        this.typeCarburant = v.typeCarburant;
+        this.boiteAutomatique = v.boiteAutomatique;
+        this.kmProchainEntretien = v.kmProchainEntretien;
+
+        System.out.println("Constructeur Voiture de copie appelé");
     }
 
     public int getNombrePlaces() {
@@ -34,14 +53,10 @@ public class Voiture extends Vehicule implements Maintenable {
         return boiteAutomatique;
     }
 
-
     public int getKmProchainEntretien() {
         return kmProchainEntretien;
     }
 
-    /**
-     * Tarif : tarif x nbJours, -10% si nbJours >= 7.
-     */
     @Override
     public double calculerTarifLocation(int nbJours) {
         if (nbJours <= 0) {
